@@ -47,7 +47,7 @@ const PSB = { no: '', href: 'https://beian.mps.gov.cn/', badge: '/beian.png' }
 
 function LeadLabel(props: { children: string }) {
   return (
-    <span className='text-muted-foreground/40 font-mono text-[11px] tracking-[0.1em] uppercase'>
+    <span className='text-muted-foreground-faint font-mono text-[11px] tracking-[0.1em] uppercase'>
       {props.children}
     </span>
   )
@@ -81,30 +81,28 @@ export function TrustBlock(_props: TrustBlockProps) {
         <AnimateInView animation='fade-up'>
           <div className='grid grid-cols-1 gap-x-12 gap-y-6 md:grid-cols-2 md:gap-16'>
             {/* Left: legal subject + registered office */}
-            <address className='text-muted-foreground/55 flex flex-col gap-1.5 text-xs leading-relaxed not-italic sm:text-start'>
+            <address className='text-muted-foreground-soft flex flex-col gap-1.5 text-xs leading-relaxed not-italic sm:text-start'>
               <LeadLabel>主体</LeadLabel>
               {ENTITY && <span>{ENTITY}</span>}
               {OFFICE && <span>{OFFICE}</span>}
               {!ENTITY && !OFFICE && (
-                <span className='text-muted-foreground/40 italic'>
-                  主体信息 + 办公地址部署时填入 ENTITY / OFFICE (备案法定要求)
+                <span className='italic'>
+                  主体信息 + 办公地址部署时填入 ENTITY / OFFICE（备案法定要求）
                 </span>
               )}
             </address>
 
             {/* Right: ICP / public-security filings + protected project attribution */}
-            <div className='text-muted-foreground/55 flex flex-col items-start gap-1.5 text-xs sm:items-start sm:text-start'>
+            <div className='text-muted-foreground-soft flex flex-col items-start gap-1.5 text-xs'>
               <LeadLabel>合规</LeadLabel>
-              <div className='flex flex-wrap items-center justify-start gap-x-1.5 gap-y-1 sm:justify-start'>
+              <div className='flex flex-wrap items-center gap-x-1.5 gap-y-1'>
                 {ICP.no && <FilingLink no={ICP.no} href={ICP.href} badge={ICP.badge} />}
                 {ICP.no && PSB.no && (
-                  <span aria-hidden='true' className='text-muted-foreground/30'>·</span>
+                  <span aria-hidden='true' className='text-muted-foreground-faint'>·</span>
                 )}
                 {PSB.no && <FilingLink no={PSB.no} href={PSB.href} badge={PSB.badge} />}
               </div>
-              <div className='w-full sm:flex sm:justify-start'>
-                <ProjectAttribution currentYear={currentYear} inline />
-              </div>
+              <ProjectAttribution currentYear={currentYear} inline />
             </div>
           </div>
         </AnimateInView>
